@@ -6,8 +6,9 @@ as a function and run a tournament as i understand. """
 import json
 import csv
 from engine import payoff, play_match, Match
-from strategy_loader import strategies
+from strategy_loader import load_strategies
 
+strategies = load_strategies()
 def menu():
     menu_flag = True
     """Menu."""
@@ -59,13 +60,13 @@ def run_tournament(strategies, rounds):
         writer.writerow(["player_1", "player_2", "moves_a", "moves_b", "score_1", "score_2"]) #should we display history of moves as well?  
         writer.writerow(rows)
         for i in range(len(strat_names)):
-            for j in range(i + 1, strat_names):
+            for j in range(i + 1, len(strat_names)):
                 game = Match([strat_names[i]], strategies[strat_names[i]], strat_names[j], strategies[strat_names[j]], rounds)
                 row = list(f'{strat_names[i]} - {game.score_a:<4} {game.score_b:>4} - {strat_names[j]}')
                 rows.append(row)
     ranking = dict(sorted(ranking.items(), key=lambda x: -x[1]))
-    with open("table.json") as f:
-        ranking = json.load(f)
+    with open("table.json", "w") as f:
+        json.dump(ranking, f)
     return ranking
 
 

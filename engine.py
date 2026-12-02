@@ -17,10 +17,12 @@ def play_match(strategy_a, strategy_b, rounds):
     his_b = []
     score_b = 0
     for i in range(rounds):
-        score_a.append(payoff(strategy_a[i], strategy_b[i]))
-        his_a.append(strategy_a[i])
-        score_b.append(payoff(strategy_b[i], strategy_a[i]))
-        his_b.append(strategy_b[i])
+        points_a = payoff(strategy_a(his_a, his_b), strategy_b(his_a, his_b))
+        score_a += points_a
+        his_a.append(strategy_a(his_a, his_b))
+        points_b = payoff(strategy_b(his_b, his_a), strategy_a(his_a, his_b))
+        score_b += points_b
+        his_b.append(strategy_b(his_b, his_a))
 
     return score_a, score_b
 

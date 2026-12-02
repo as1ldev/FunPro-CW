@@ -36,3 +36,8 @@ def load_strategies(folder="strategies"):
 if __name__ == "__main__":
     loaded = load_strategies()
     print(f"Loaded {len(loaded)} strategies: {', '.join(loaded) or 'none'}")
+
+
+
+
+
