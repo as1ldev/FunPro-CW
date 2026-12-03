@@ -17,12 +17,12 @@ def play_match(strategy_a, strategy_b, rounds):
     his_b = []
     score_b = 0
     for i in range(rounds):
-        points_a = payoff(strategy_a(his_a, his_b), strategy_b(his_a, his_b))
-        score_a += points_a
-        his_a.append(strategy_a(his_a, his_b))
-        points_b = payoff(strategy_b(his_b, his_a), strategy_a(his_a, his_b))
-        score_b += points_b
-        his_b.append(strategy_b(his_b, his_a))
+        move_a = strategy_a(his_a, his_b)
+        score_a += payoff(move_a, move_b)
+        his_a.append(move_a)
+        move_b = strategy_b(his_b, his_a)
+        score_b += payoff(move_b, move_a)
+        his_b.append(move_b)
 
     return score_a, score_b
 
@@ -39,4 +39,14 @@ class Match:
         self.score_b = 0
         
     def play(self):
-        self.score_a, self.score_b = play_match(self.strategy_a, self.strategy_b, self.rounds)
+        self.history_a = []
+        self.history_b = []
+        self.score_a = 0
+        self.score_b = 0
+        for i in range(self.rounds):
+            move_a = self.strategy_a(self.history_a, self.history_b)
+            move_b = self.strategy_b(self.history_b, self.history_a)
+            self.score_a += payoff(move_a, move_b)
+            self.score_b += payoff(move_b, move_a)
+            self.history_a.append(move_a)
+            self.history_b.append(move_b)

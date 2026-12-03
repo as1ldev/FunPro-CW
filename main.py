@@ -8,7 +8,7 @@ import csv
 from engine import payoff, play_match, Match
 from strategy_loader import load_strategies
 
-strategies = load_strategies()
+strategies = dict(load_strategies())
 def menu():
     menu_flag = True
     """Menu."""
@@ -18,7 +18,7 @@ def menu():
         print("3. play one match between two chosen strategies")
         print("4. quit")
         try:
-            cmd = input("Enter(number): ")
+            cmd = int(input("Enter(number): "))
         except:
             print("Enter the correct number!\n")
             print("Choose again")
@@ -36,8 +36,9 @@ def menu():
                 elif cmd == 3:
                     player_1 = input("Choose the first player: ")
                     player_2 = input("Choose the second player: ")
-                    round_n = input(int("Enter number of rounds(by default 100): "))
+                    round_n = int(input("Enter number of rounds(by default 100): "))
                     duel_game = Match(player_1, strategies[player_1],  player_2, strategies[player_2], round_n)
+                    duel_game.play()
                     print(f'Results: {player_1} - {duel_game.score_a:<4} {duel_game.score_b:>4} - {player_2}')
                 else:
                     menu_flag = False
@@ -51,30 +52,22 @@ def menu():
 
 def run_tournament(strategies, rounds):
     """Plays every pairs."""
-    #I gotta open the file strategies and make run every strategy play with each other.
-    ranking = {}
-    rows = []
     strat_names = list(strategies.keys())
+    ranking = {}
+    for i in strat_names:
+        ranking[i] = 0
     with open("matches.csv", "w", newline="") as f:
         writer = csv.writer(f)  
-        writer.writerow(["player_1", "player_2", "moves_a", "moves_b", "score_1", "score_2"]) #should we display history of moves as well?  
-        writer.writerow(rows)
+        writer.writerow(["player_1", "score_1", "score_2", "player_2", "moves_a", "moves_b"])     
         for i in range(len(strat_names)):
             for j in range(i + 1, len(strat_names)):
-                game = Match([strat_names[i]], strategies[strat_names[i]], strat_names[j], strategies[strat_names[j]], rounds)
-                row = list(f'{strat_names[i]} - {game.score_a:<4} {game.score_b:>4} - {strat_names[j]}')
-                rows.append(row)
+                game = Match(strat_names[i], strategies[strat_names[i]], strat_names[j], strategies[strat_names[j]], rounds)
+                game.play()
+                row = [strat_names[i], game.score_a, game.score_b, strat_names[j]]  #still needs to be fixed with his of moves
+                ranking[strat_names[i]] += game.score_a
+                ranking[strat_names[j]] += game.score_b
+                writer.writerow(row)
     ranking = dict(sorted(ranking.items(), key=lambda x: -x[1]))
     with open("table.json", "w") as f:
         json.dump(ranking, f)
     return ranking
-
-
-
-
-
-
-
-
-    
-
