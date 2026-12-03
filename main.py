@@ -63,7 +63,9 @@ def run_tournament(strategies, rounds):
             for j in range(i + 1, len(strat_names)):
                 game = Match(strat_names[i], strategies[strat_names[i]], strat_names[j], strategies[strat_names[j]], rounds)
                 game.play()
-                row = [strat_names[i], game.score_a, game.score_b, strat_names[j]]  #still needs to be fixed with his of moves
+                history_a = "".join(game.history_a)
+                history_b = "".join(game.history_b)
+                row = [strat_names[i], game.score_a, game.score_b, strat_names[j], history_a, history_b]  #still needs to be fixed with his of moves
                 ranking[strat_names[i]] += game.score_a
                 ranking[strat_names[j]] += game.score_b
                 writer.writerow(row)
@@ -71,3 +73,8 @@ def run_tournament(strategies, rounds):
     with open("table.json", "w") as f:
         json.dump(ranking, f)
     return ranking
+
+if __name__ == "__main__":
+    menu()
+
+print("Start")
