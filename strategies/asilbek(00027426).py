@@ -1,5 +1,5 @@
 def strategy(my_moves, their_moves):
-    """My own strategy, tit-for-tat but at the beginning it tries to be tricky."""
+    """Decide the next move from the moves played so far."""
     if len(my_moves) < 2:
         return "C"
     elif 2 <= len(my_moves) <= 6:

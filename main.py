@@ -26,8 +26,11 @@ def menu():
         try:
             if 1 <= int(cmd) <= 4:
                 if cmd == 1:
-                    rounds = int(input("Number of rounds: "))
-                    run_tournament(strategies, rounds)
+                    if len(strategies) < 2:
+                        print("Not enough strategies, please add strategies to folder.")
+                    else:
+                        rounds = int(input("Number of rounds: "))
+                        run_tournament(strategies, rounds)
                 elif cmd == 2:
                     try:
                         with open("table.json") as f:
