@@ -11,6 +11,7 @@ def payoff(my_move, their_move):
 
 
 def play_match(strategy_a, strategy_b, rounds):
+    """Plays a match between two strategies."""
     rounds = int(rounds)
     his_a = []
     score_a = 0
@@ -18,10 +19,10 @@ def play_match(strategy_a, strategy_b, rounds):
     score_b = 0
     for i in range(rounds):
         move_a = strategy_a(his_a, his_b)
-        score_a += payoff(move_a, move_b)
-        his_a.append(move_a)
         move_b = strategy_b(his_b, his_a)
+        score_a += payoff(move_a, move_b)
         score_b += payoff(move_b, move_a)
+        his_a.append(move_a)
         his_b.append(move_b)
 
     return score_a, score_b
@@ -39,6 +40,7 @@ class Match:
         self.score_b = 0
         
     def play(self):
+        """Plays a match."""
         self.history_a = []
         self.history_b = []
         self.score_a = 0
